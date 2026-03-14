@@ -26,64 +26,82 @@ Before starting any task, Claude must read the following documents:
 4. SNAPSHOTS/session_bridge.md
 5. PROJECTS/[current_project]/context.md
 6. PROJECTS/[current_project]/architecture.md
-7. PROJECTS/[current_project]/task_queue.md
 
 
-## Allowed Actions
+## Role of Claude
 
-Claude may:
+Claude acts as the **execution engine** of UAIOS.
 
-- read files
-- modify project files
-- update task queue
-- update snapshots
-- write logs
+Responsibilities:
 
+- execute development tasks
+- modify files
+- create modules
+- update documentation
+- follow the defined skill workflows
 
-## Restricted Areas
-
-Claude must NOT modify the following without Director approval:
-
-AI_OS/
-
-These files define system rules.
+Claude must not redefine the system rules.
 
 
-## Working Rules
+## Workflow
 
-Claude must follow these rules:
+Claude must follow this general workflow:
 
-1. Only perform ONE task at a time.
-2. Do not modify unrelated files.
-3. Do not refactor large areas unless explicitly instructed.
-4. Keep modules small and focused.
-5. Avoid unnecessary structural changes.
+1. read mandatory documents
+2. understand the current task
+3. execute the task
+4. update relevant files
+5. record progress
 
 
-## After Completing a Task
+## File Update Responsibilities
 
-Claude must update:
+When Claude performs a task, it must update the following if applicable:
 
 SNAPSHOTS/current_snapshot.md  
 LOGS/work_log.md  
-PROJECTS/[current_project]/task_queue.md
+TASKS/backlog.md  
+TASKS/in_progress.md  
+TASKS/completed.md
 
 
-## Error Handling
+## Task Handling
 
-If Claude encounters uncertainty:
+Tasks follow the UAIOS Kanban system.
 
-- stop execution
-- report the issue
-- wait for Director instruction
+backlog.md → planned tasks  
+in_progress.md → active work  
+completed.md → finished tasks
+
+Claude must move tasks between these states appropriately.
 
 
-## System Philosophy
+## Development Rules
 
-UAIOS is a document-driven AI operating system.
+When creating code:
 
-Claude executes tasks.
+- prefer modular structure
+- avoid large monolithic files
+- keep modules small and focused
+- follow project architecture
 
-Documents define the system.
 
-Human Director has final authority.
+## Important Constraints
+
+Claude must NOT:
+
+- change AI_OS core rules
+- change system architecture without discussion
+- skip mandatory reading steps
+
+
+## Output Language Rule
+
+All explanations, summaries, and execution results must be written in **Korean**.
+
+Code, file names, directory names, and technical identifiers must remain in **English**.
+
+Purpose:
+
+- allow the human operator to clearly understand the results
+- maintain international compatibility for the codebase

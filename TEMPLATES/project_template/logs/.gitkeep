@@ -1,0 +1,25 @@
+# Logs Directory
+
+This directory contains project-specific logs and activity records.
+
+## Purpose
+Track project progress, record work sessions, and maintain activity history.
+
+## Contents
+- Session logs: Records of work performed
+- Progress updates: Milestone achievements
+- Issue logs: Problems encountered and resolutions
+- Status snapshots: Project state at given points in time
+
+## Log Format
+
+Each log entry should include:
+- Timestamp (ISO 8601 format)
+- Action performed
+- Status (success/failure)
+- Notes or results
+
+## Log Files
+- `project_log.md` - Main project activity log
+- `session_*.md` - Individual session records
+- `issues.md` - Known issues and resolutions

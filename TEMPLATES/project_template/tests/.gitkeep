@@ -1,0 +1,21 @@
+# Tests Directory
+
+This directory contains all test files and test suites for the project.
+
+## Purpose
+Ensure code quality, reliability, and correctness through automated testing.
+
+## Guidelines
+- Write tests alongside implementation
+- Follow testing best practices (AAA: Arrange, Act, Assert)
+- Maintain high code coverage
+- Test both happy path and edge cases
+
+## Test Types
+- Unit tests: Test individual functions/methods
+- Integration tests: Test component interactions
+- End-to-end tests: Test complete workflows
+- Performance tests: Test system under load
+
+## Running Tests
+[Add instructions for running test suite]

@@ -81,4 +81,24 @@ Responsibilities:
 - run tests
 - execute tasks
 
+# Claude Task Execution Policy
+
+Claude Code is responsible only for executing code modifications.
+
+Claude must follow these restrictions:
+
+- Only modify files explicitly requested
+- Do not restructure the project unless instructed
+- Do not assume completion without verification
+- Always report which files were modified
+
+After Claude finishes work:
+
+The following verification steps must occur:
+
+1. User checks git status
+2. User checks git diff
+3. ChatGPT reviews the change
+4. Session Bridge records the last verified file changes
+
 Executor does not make architectural decisions.

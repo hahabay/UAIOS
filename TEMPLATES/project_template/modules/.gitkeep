@@ -1,0 +1,18 @@
+# Modules Directory
+
+This directory contains the project's source code and modules.
+
+## Purpose
+Store all code artifacts, source files, and implementation modules here.
+
+## Guidelines
+- Organize code by functional component
+- Follow consistent naming conventions
+- Include docstrings and comments
+- Maintain clear separation of concerns
+
+## Structure
+modules/
+├── core/           # Core functionality
+├── utils/          # Utility functions
+└── integrations/   # External integrations
